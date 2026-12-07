@@ -1,0 +1,26 @@
+services:
+  db-mysql:
+    #image: mysqlcompose
+    build: ./mysql/ #alternativa ao 'image' acima, caso tenha de buildar a imagem junto do compose
+    volumes:
+      - ./mysql/schema.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+    ports:
+      - "3306:3306"
+    networks:
+      - docknet
+    env_file:
+      - ./env/db.env
+  
+  flask-api:
+    build: ./flask/
+    restart: always
+    ports:
+      - "5000:5000"
+    networks:
+      - docknet
+    env_file:
+      - ./env/flask.env
+
+networks:
+  docknet:
