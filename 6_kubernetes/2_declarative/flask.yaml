@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-app-deployment
+spec: 
+  replicas: 4
+  selector:
+    matchLabels:  #labels/tags/etiquetas para melhor identificação E define quais pods pertencem a este deployment 
+      app: flask-app #chave/valor que liga deployment aos pods.
+  template: #molde do pod que será criado
+    metadata:
+      labels: #labels/tags/etiquetas para melhor identificação E precisa ser igual a chave/valor declarado em matchLabels
+        app: flask-app #chave/valor que liga deployment aos pods, deve ser igual a matchLabels. 
+    spec:
+      containers: 
+        - name: flask #nome do container dentro do pod.
+          image: thomasperuch/flask-kub-project:1.2 #imagem que o container rodará
